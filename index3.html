@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIH25094: One-Stop Personalized Career & Education Advisor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F4F8;
+            color: #2D3748;
+            overflow-x: hidden;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s, transform 0.3s;
+        }
+        .nav-link:hover {
+            color: #06B6D4;
+            transform: translateY(-2px);
+        }
+        .flow-step {
+            transition: all 0.3s ease-in-out;
+            border-color: #D1D5DB;
+        }
+        .flow-step:hover {
+            transform: translateY(-5px);
+            border-color: #06B6D4;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .bg-gradient-hero {
+            background: linear-gradient(-45deg, #134E6F, #2A607C, #06B6D4, #34D399);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .slide-in-right {
+            animation: slideInRight 0.5s ease-out forwards;
+        }
+        .slide-out-left {
+            animation: slideOutLeft 0.5s ease-out forwards;
+        }
+        .slide-in-left {
+            animation: slideInLeft 0.5s ease-out forwards;
+        }
+        .slide-out-right {
+            animation: slideOutRight 0.5s ease-out forwards;
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideOutLeft {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(-100%); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideOutRight {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(100%); }
+        }
+        /* Fix for sticky header anchor links */
+        :target {
+            scroll-margin-top: 5rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/70 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200 py-6 md:py-8">
+        <nav class="w-full px-6 flex justify-between items-center">
+            <div class="text-xl md:text-2xl font-bold text-gray-800">
+                Smart <span class="text-teal-600">Sahayak</span>
+            </div>
+            <div class="hidden md:flex space-x-10">
+                <a href="#problem" class="nav-link text-gray-600 font-medium text-lg">The Problem</a>
+                <a href="#solution" class="nav-link text-gray-600 font-medium text-lg">Solution</a>
+                <a href="#tech" class="nav-link text-gray-600 font-medium text-lg">How It Works</a>
+                <a href="#create-profile" class="nav-link text-gray-600 font-medium text-lg">Create Profile</a>
+                <a href="#about-us" class="nav-link text-gray-600 font-medium text-lg">About us</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 focus:outline-none">
+                <span class="w-7 h-0.5 bg-gray-600 block mb-1.5"></span>
+                <span class="w-7 h-0.5 bg-gray-600 block mb-1.5"></span>
+                <span class="w-7 h-0.5 bg-gray-600 block"></span>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#problem" class="block py-2 nav-link text-gray-600 font-medium">The Problem</a>
+            <a href="#solution" class="block py-2 nav-link text-gray-600 font-medium">Solution</a>
+            <a href="#tech" class="block py-2 nav-link text-gray-600 font-medium">How It Works</a>
+            <a href="#create-profile" class="block py-2 nav-link text-gray-600 font-medium">Create Profile</a>
+            <a href="#about-us" class="block py-2 nav-link text-gray-600 font-medium">About us</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="py-20 md:py-32 text-white bg-gradient-hero">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight drop-shadow-lg">One-Stop Personalized Career & Education Advisor</h1>
+                <p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto drop-shadow-md">An AI-powered platform to navigate the complexities of career planning with data-driven confidence and clarity. Project for Smart India Hackathon (SIH25094).</p>
+                <a href="#create-profile" class="mt-8 inline-block bg-white text-teal-600 font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-gray-100 transition-transform transform hover:-translate-y-1 hover:scale-105">Explore the Solution</a>
+            </div>
+        </section>
+
+        <section id="problem" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">The Challenge: Navigating a Maze of Choices</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Today's students face a daunting landscape of career and educational options. The prevalent career advice is often fragmented, generalized, and inaccessible, leading to confusion, stress, and suboptimal choices. Our platform directly addresses this critical gap.</p>
+                </div>
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-md border border-gray-200">
+                    <h3 class="text-xl font-semibold text-center mb-4">Student Career Path Uncertainty</h3>
+                    <div class="chart-container">
+                        <canvas id="problemChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Our Solution: An AI-Powered Personal Advisor</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">We provide a single, comprehensive source of data-driven, personalized recommendations. Our platform democratizes access to high-quality counseling, overcoming geographical and financial barriers to empower every student.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-xl text-center border-2 border-transparent hover:border-teal-600 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl">
+                        <div class="text-4xl text-teal-600 mb-4">🎯</div>
+                        <h3 class="text-xl font-semibold mb-2">AI Psychometric Assessments</h3>
+                        <p class="text-gray-600">Our core innovation. We analyze a student's skills, interests, and academic performance to build a unique personal profile.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl text-center border-2 border-transparent hover:border-teal-600 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl">
+                        <div class="text-4xl text-teal-600 mb-4">📊</div>
+                        <h3 class="text-xl font-semibold mb-2">Predictive Analytics</h3>
+                        <p class="text-gray-600">Suggests optimal career paths, identifies skill gaps, and recommends specific courses or certifications to bridge them.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl text-center border-2 border-transparent hover:border-teal-600 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl">
+                        <div class="text-4xl text-teal-600 mb-4">🗺️</div>
+                        <h3 class="text-xl font-semibold mb-2">Career Journey Simulation</h3>
+                        <p class="text-gray-600">Allows students to explore potential career trajectories, helping them visualize their future and make informed decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">How It Works: The Technical Approach</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Our platform is built on a robust and scalable tech stack, combining powerful AI/ML models with modern web technologies to deliver a seamless user experience. Below is the data and processing flow that powers our personalized recommendations.</p>
+                </div>
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="flow-step text-center p-6 bg-white rounded-lg border-2 w-full md:w-1/5">
+                        <div class="text-2xl font-bold text-blue-500 mb-2">1</div>
+                        <h4 class="font-semibold">User Data Ingestion</h4>
+                        <p class="text-sm text-gray-600">Collects data via interactive questionnaires and assessments.</p>
+                    </div>
+                    <div class="text-2xl text-gray-400 font-light hidden md:block">→</div>
+                    <div class="flow-step text-center p-6 bg-white rounded-lg border-2 w-full md:w-1/5">
+                        <div class="text-2xl font-bold text-blue-500 mb-2">2</div>
+                        <h4 class="font-semibold">AI Model Training</h4>
+                        <p class="text-sm text-gray-600">Trains recommendation engine on career paths & job trends.</p>
+                    </div>
+                    <div class="text-2xl text-gray-400 font-light hidden md:block">→</div>
+                    <div class="flow-step text-center p-6 bg-white rounded-lg border-2 w-full md:w-1/5">
+                        <div class="text-2xl font-bold text-blue-500 mb-2">3</div>
+                        <h4 class="font-semibold">Personalization Engine</h4>
+                        <p class="text-sm text-gray-600">Matches user profiles to optimal career and education options.</p>
+                    </div>
+                    <div class="text-2xl text-gray-400 font-light hidden md:block">→</div>
+                    <div class="flow-step text-center p-6 bg-white rounded-lg border-2 w-full md:w-1/5">
+                        <div class="text-2xl font-bold text-blue-500 mb-2">4</div>
+                        <h4 class="font-semibold">Conversational Interface</h4>
+                        <p class="text-sm text-gray-600">Delivers instant, personalized advice through an NLP-based chatbot.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="create-profile" class="py-20 bg-gray-100 flex items-center justify-center min-h-screen">
+            <div class="container mx-auto px-6 max-w-xl w-full text-center">
+                <div id="create-profile-intro">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Start Your Journey: Create Your Profile</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Create your personalized profile by answering a few simple questions. Our AI will analyze your skills, interests, and academic performance to provide tailored career and education recommendations just for you.</p>
+                    <div class="mt-10">
+                        <button id="get-started-btn" class="inline-block bg-teal-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-teal-700 transition-all duration-300 transform hover:-translate-y-1 hover:scale-105">Get Started</button>
+                    </div>
+                </div>
+
+                <div id="create-profile-form" class="hidden">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">Create Your Profile <span role="img" aria-label="rocket">🚀</span></h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Tell us a bit about yourself to get started. This will help our AI provide you with the most personalized recommendations.</p>
+                    
+                    <div class="bg-white p-8 md:p-10 rounded-xl shadow-lg mt-8 w-full">
+                        <form class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-left text-gray-700 font-semibold mb-2">Your Name</label>
+                                <input type="text" id="name" name="name" placeholder="@Your_name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="education" class="block text-left text-gray-700 font-semibold mb-2">Current Education Level</label>
+                                <input type="text" id="education" name="education" placeholder="e.g., 12th grade student" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="interests" class="block text-left text-gray-700 font-semibold mb-2">Main Interests <span class="text-sm text-gray-500">(separate with commas)</span></label>
+                                <input type="text" id="interests" name="interests" placeholder="e.g., technology, art, business" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="skills" class="block text-left text-gray-700 font-semibold mb-2">Key Skills <span class="text-sm text-gray-500">(separate with commas)</span></label>
+                                <input type="text" id="skills" name="skills" placeholder="e.g., programming, creativity, communication" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all">
+                            </div>
+                            
+                            <button id="complete-profile-btn" type="button" class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg hover:bg-blue-700 transition-transform transform hover:scale-105">Complete Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recommendations" class="hidden py-20 bg-gray-100 flex items-center justify-center min-h-screen">
+        </section>
+
+        <section id="about-us" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">About Us</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">We are the passionate team behind Smart Sahayak, driven by a mission to empower students with the tools to build their future with confidence. Our goal is to make career guidance accessible, personalized, and insightful for everyone.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-md text-center border-2 border-transparent hover:border-blue-500 transition-all duration-300 transform hover:-translate-y-2">
+                        <img class="w-24 h-24 mx-auto rounded-full mb-4 object-cover" src="logo.png" alt="Team Member 1">
+                        <h3 class="font-semibold text-xl text-gray-900">Team Member 1</h3>
+                        <p class="text-teal-600">Lead Developer</p>
+                        <p class="text-sm text-gray-600 mt-2">Specializes in AI/ML and backend systems. Passionate about building intelligent solutions.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-md text-center border-2 border-transparent hover:border-blue-500 transition-all duration-300 transform hover:-translate-y-2">
+                        <img class="w-24 h-24 mx-auto rounded-full mb-4 object-cover" src="logo.png" alt="Team Member 2">
+                        <h3 class="font-semibold text-xl text-gray-900">Team Member 2</h3>
+                        <p class="text-teal-600">UI/UX Designer</p>
+                        <p class="text-sm text-gray-600 mt-2">Focuses on creating intuitive and engaging user experiences for students and parents.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-md text-center border-2 border-transparent hover:border-blue-500 transition-all duration-300 transform hover:-translate-y-2">
+                        <img class="w-24 h-24 mx-auto rounded-full mb-4 object-cover" src="logo.png" alt="Team Member 3">
+                        <h3 class="font-semibold text-xl text-gray-900">Team Member 3</h3>
+                        <p class="text-teal-600">Data Scientist</p>
+                        <p class="text-sm text-gray-600 mt-2">Works on data analysis and building the core recommendation algorithms for the platform.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-md text-center border-2 border-transparent hover:border-blue-500 transition-all duration-300 transform hover:-translate-y-2">
+                        <img class="w-24 h-24 mx-auto rounded-full mb-4 object-cover" src="logo.png" alt="Team Member 4">
+                        <h3 class="font-semibold text-xl text-gray-900">Team Member 4</h3>
+                        <p class="text-teal-600">Backend Developer</p>
+                        <p class="text-sm text-gray-600 mt-2">Specializes in server-side logic and database management to ensure a robust platform.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-md text-center border-2 border-transparent hover:border-blue-500 transition-all duration-300 transform hover:-translate-y-2">
+                        <img class="w-24 h-24 mx-auto rounded-full mb-4 object-cover" src="logo.png" alt="Team Member 5">
+                        <h3 class="font-semibold text-xl text-gray-900">Team Member 5</h3>
+                        <p class="text-sm text-gray-600 mt-2">Brings the designs to life with clean, efficient, and responsive code.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-md text-center border-2 border-transparent hover:border-blue-500 transition-all duration-300 transform hover:-translate-y-2">
+                        <img class="w-24 h-24 mx-auto rounded-full mb-4 object-cover" src="logo.png" alt="Team Member 6">
+                        <h3 class="font-semibold text-xl text-gray-900">Team Member 6</h3>
+                        <p class="text-sm text-gray-600 mt-2">Guides the product vision and strategy to meet the needs of our users and stakeholders.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Team Coding Legion - SIH25094 Project</p>
+            <p class="text-sm text-gray-400 mt-2">One-Stop Personalized Career & Education Advisor</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Chart.js Data and Configuration
+            const problemData = {
+                labels: ['Confused about options', 'Lack access to guidance', 'Feel pressure to choose', 'Unsure of skills'],
+                datasets: [{
+                    label: '% of Students',
+                    data: [75, 45, 60, 55],
+                    backgroundColor: [
+                        'rgba(6, 182, 212, 0.8)', /* Teal-600 */
+                        'rgba(34, 211, 238, 0.8)', /* Cyan-500 */
+                        'rgba(14, 165, 233, 0.8)', /* Sky-500 */
+                        'rgba(59, 130, 246, 0.8)' /* Blue-500 */
+                    ],
+                    borderColor: [
+                        'rgba(6, 182, 212, 1)',
+                        'rgba(34, 211, 238, 1)',
+                        'rgba(14, 165, 233, 1)',
+                        'rgba(59, 130, 246, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            };
+
+            const problemConfig = {
+                type: 'bar',
+                data: problemData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) { return `${context.label}: ${context.raw}%`; }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Percentage of Students'
+                            }
+                        }
+                    }
+                }
+            };
+            
+            const problemChartCtx = document.getElementById('problemChart').getContext('2d');
+            new Chart(problemChartCtx, problemConfig);
+
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // --- ALL LOGIC UPDATED BELOW ---
+            const getStartedBtn = document.getElementById('get-started-btn');
+            const completeProfileBtn = document.getElementById('complete-profile-btn');
+            const introDiv = document.getElementById('create-profile-intro');
+            const profileFormDiv = document.getElementById('create-profile-form');
+            const header = document.querySelector('header');
+
+            function getHeaderHeight() {
+                return header.offsetHeight;
+            }
+
+            // --- REVERTED TO ORIGINAL BEHAVIOR ---
+            // When "Get Started" is clicked, show the profile form.
+            getStartedBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Add slide-out animation to intro
+                introDiv.classList.add('slide-out-left');
+                introDiv.addEventListener('animationend', () => {
+                    introDiv.classList.add('hidden');
+                    introDiv.classList.remove('slide-out-left');
+                    
+                    // Show form with slide-in animation
+                    profileFormDiv.classList.remove('hidden');
+                    profileFormDiv.classList.add('slide-in-right');
+
+                    // Smooth scroll to the form with an offset for the header
+                    const offsetTop = profileFormDiv.offsetTop - getHeaderHeight();
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }, { once: true });
+            });
+            
+            // --- MODIFIED TO REDIRECT ---
+            // When "Complete Profile" is clicked, redirect the user.
+            completeProfileBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.location.href = 'http://127.0.0.1:5500/index2.html';
+            });
+        });
+    </script>
+</body>
+</html>

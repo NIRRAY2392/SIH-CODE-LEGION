@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Sahayak</title>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 800px;
+      height: 90vh;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 15px;
+      background: #0d9488;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    #chatBox {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background: #f9fafc;
+    }
+
+    .message {
+      max-width: 75%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .msg-user {
+      background: #0d9488;
+      color: white;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-ai {
+      background: #eaeef3;
+      color: #222;
+      margin-right: auto;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 15px;
+      border-top: 1px solid #ddd;
+      background: #fff;
+    }
+
+    textarea {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: none;
+      font-size: 15px;
+      line-height: 1.4;
+      outline: none;
+      height: 50px;
+    }
+
+    button {
+      margin-left: 10px;
+      padding: 0 20px;
+      background: #0d9488;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #0F766E;
+    }
+
+    /* ADDED: Style for the new download button */
+    .download-btn {
+        background: #0d9488;
+    }
+    .download-btn:hover {
+        background: #0F766E;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">Smart Sahayak</div>
+    <div id="chatBox"></div>
+    <div class="chat-input">
+      <textarea id="query" placeholder="Type a message..."></textarea>
+      <button onclick="askAI()">Send</button>
+      <button onclick="downloadPDF()" class="download-btn">Download PDF</button>
+    </div>
+  </div>
+
+  <script>
+    const messages = [];
+
+    async function askAI() {
+      const queryBox = document.getElementById("query");
+      const query = queryBox.value.trim();
+      if (!query) return;
+
+      const chatBox = document.getElementById("chatBox");
+
+      messages.push({ role: "user", content: query });
+      chatBox.innerHTML += `<div class="message msg-user">${query}</div>`;
+      queryBox.value = "";
+
+      const thinkingId = "thinking-" + Date.now();
+      chatBox.innerHTML += `<div class="message msg-ai" id="${thinkingId}">Thinking...</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      try {
+        const res = await fetch("http://127.0.0.1:8000/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: JSON.stringify(messages) })
+        });
+        const data = await res.json();
+
+        document.getElementById(thinkingId).remove();
+
+        messages.push({ role: "assistant", content: data.response });
+        chatBox.innerHTML += `<div class="message msg-ai">${data.response}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      } catch (err) {
+        document.getElementById(thinkingId).textContent = "⚠️ Error: " + err.message;
+      }
+    }
+
+    const queryBox = document.getElementById("query");
+    queryBox.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        askAI();
+      }
+    });
+
+    // ADDED: Step 3 - Add the function to generate and download the PDF
+    function downloadPDF() {
+      const chatBox = document.getElementById('chatBox');
+      const opt = {
+        margin:       0.5,
+        filename:     'smart-sahayak-chat.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2 },
+        jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+      };
+
+      // Use html2pdf().from(element).set(options).save() to generate and save the PDF.
+      html2pdf().from(chatBox).set(opt).save();
+    }
+  </script>
+</body>
+</html>
